@@ -1,0 +1,17 @@
+{
+  "name": "snta-ids",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Smart Network Traffic Analyzer and AI-Based Intrusion Detection System",
+  "scripts": {
+    "dev": "npm --prefix frontend run dev",
+    "build": "npm --prefix frontend run build",
+    "preview": "npm --prefix frontend run preview",
+    "lint": "npm --prefix frontend run lint",
+    "test": "npm --prefix frontend run test"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "npm": ">=10.0.0"
+  }
+}

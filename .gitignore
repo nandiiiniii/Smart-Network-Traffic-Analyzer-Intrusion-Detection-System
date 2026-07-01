@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Node
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Databases and runtime data
+*.sqlite3
+*.db
+postgres-data/
+redis-data/
+captures/
+logs/
+
+# ML artifacts and datasets
+ml/datasets/*
+!ml/datasets/.gitkeep
+ml/saved_models/*
+!ml/saved_models/.gitkeep
+*.joblib
+*.pkl
+
+# IDE and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Existing local scratch files
+*.log
