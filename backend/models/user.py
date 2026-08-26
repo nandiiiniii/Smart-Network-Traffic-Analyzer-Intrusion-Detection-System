@@ -4,7 +4,13 @@ from sqlalchemy import Boolean, Enum as SqlEnum, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.models.base import Base, TimestampMixin
+from typing import TYPE_CHECKING
 
+if TYPE_CHECKING:
+    from backend.models.user import User
+
+# ... existing code ...
+    acknowledged_by_user: Mapped["User"] = relationship(back_populates="alerts")
 
 class UserRole(str, Enum):
     admin = "admin"
