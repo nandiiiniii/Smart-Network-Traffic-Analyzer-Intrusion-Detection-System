@@ -17,8 +17,10 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=f"{settings.project_name} API",
         version="0.1.0",
-        description="Enterprise Smart Network Traffic Analyzer and AI-Based Intrusion Detection System",
-    )
+description=(
+            "Enterprise Smart Network Traffic Analyzer and AI-Based Intrusion "
+            "Detection System"
+        ),    )
     logger.remove()
     logger.add(lambda message: print(message, end=""), level=settings.log_level)
 
