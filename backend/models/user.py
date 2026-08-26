@@ -6,11 +6,13 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from backend.models.base import Base, TimestampMixin
 from typing import TYPE_CHECKING
 
-if TYPE_CHECKING:
-    from backend.models.user import User
+from typing import TYPE_CHECKING
 
-# ... existing code ...
-    acknowledged_by_user: Mapped["User"] = relationship(back_populates="alerts")
+if TYPE_CHECKING:
+    from backend.models.alert import Alert
+
+
+    alerts: Mapped[list["Alert"]] = relationship(back_populates="acknowledged_by_user")
 
 class UserRole(str, Enum):
     admin = "admin"
