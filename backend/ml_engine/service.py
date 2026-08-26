@@ -57,8 +57,9 @@ class MLDetectionService:
             model_name = "isolation_forest_bootstrap"
             version = "bootstrap"
         else:
-            probabilities = model.predict_proba(vector)[0]
-            index = int(np.argmax(probabilities))
+anomaly_model.fit(
+                np.vstack([vector, np.zeros_like(vector), np.ones_like(vector) * 100])
+            )            index = int(np.argmax(probabilities))
             label = str(model.classes_[index])
             confidence = float(probabilities[index])
             model_name = "random_forest"
