@@ -23,8 +23,12 @@ def hash_token(token: str) -> str:
     return sha256(token.encode("utf-8")).hexdigest()
 
 
-def create_token(subject: str, expires_delta: timedelta, token_type: str, extra: dict[str, Any] | None = None) -> str:
-    expires_at = datetime.now(timezone.utc) + expires_delta
+def create_token(
+    subject: str,
+    expires_delta: timedelta,
+    token_type: str,
+    extra: dict[str, Any] | None = None,
+) -> str:    expires_at = datetime.now(timezone.utc) + expires_delta
     payload: dict[str, Any] = {"sub": subject, "exp": expires_at, "type": token_type}
     if extra:
         payload.update(extra)
