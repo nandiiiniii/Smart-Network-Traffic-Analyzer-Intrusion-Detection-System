@@ -90,8 +90,10 @@ x_train, x_test, y_train, y_test = train_test_split(
         )        model = Pipeline(
             [
                 ("scaler", StandardScaler(with_mean=False)),
-                ("classifier", RandomForestClassifier(n_estimators=150, random_state=42, n_jobs=-1)),
-            ]
+(
+                    "classifier",
+                    RandomForestClassifier(n_estimators=150, random_state=42, n_jobs=-1),
+                ),            ]
         )
         model.fit(x_train, y_train)
         predictions = model.predict(x_test)
