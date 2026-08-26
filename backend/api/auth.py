@@ -22,8 +22,10 @@ async def login(data: UserLogin, session: AsyncSession = Depends(get_db_session)
 
 
 @router.post("/refresh", response_model=TokenResponse)
-async def refresh(data: TokenRefreshRequest, session: AsyncSession = Depends(get_db_session)) -> TokenResponse:
-    return await AuthService(session).refresh(data.refresh_token)
+async def refresh(
+    data: TokenRefreshRequest,
+    session: AsyncSession = Depends(get_db_session),
+) -> TokenResponse:    return await AuthService(session).refresh(data.refresh_token)
 
 
 @router.post("/logout", response_model=MessageResponse)
