@@ -85,8 +85,9 @@ anomaly_model.fit(
             raise ValueError(f"Target column '{target_column}' not found")
         y = data[target_column].astype(str)
         x = pd.get_dummies(data.drop(columns=[target_column])).select_dtypes(include=[np.number])
-        x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.2, random_state=42, stratify=y)
-        model = Pipeline(
+x_train, x_test, y_train, y_test = train_test_split(
+            x, y, test_size=0.2, random_state=42, stratify=y
+        )        model = Pipeline(
             [
                 ("scaler", StandardScaler(with_mean=False)),
                 ("classifier", RandomForestClassifier(n_estimators=150, random_state=42, n_jobs=-1)),
