@@ -42,15 +42,18 @@ async def capture_packets(
 
 
 @router.post("/capture/pause", response_model=MessageResponse)
-async def pause_capture(_=Depends(require_roles(UserRole.admin, UserRole.analyst))) -> MessageResponse:
-    return MessageResponse(message=capture_engine.pause()["status"])
+async def pause_capture(
+    _=Depends(require_roles(UserRole.admin, UserRole.analyst)),
+) -> MessageResponse:    return MessageResponse(message=capture_engine.pause()["status"])
 
 
 @router.post("/capture/resume", response_model=MessageResponse)
-async def resume_capture(_=Depends(require_roles(UserRole.admin, UserRole.analyst))) -> MessageResponse:
-    return MessageResponse(message=capture_engine.resume()["status"])
+async def pause_capture(
+    _=Depends(require_roles(UserRole.admin, UserRole.analyst)),
+) -> MessageResponse:    return MessageResponse(message=capture_engine.resume()["status"])
 
 
 @router.post("/capture/stop", response_model=MessageResponse)
-async def stop_capture(_=Depends(require_roles(UserRole.admin, UserRole.analyst))) -> MessageResponse:
-    return MessageResponse(message=capture_engine.stop()["status"])
+async def pause_capture(
+    _=Depends(require_roles(UserRole.admin, UserRole.analyst)),
+) -> MessageResponse:    return MessageResponse(message=capture_engine.stop()["status"])
