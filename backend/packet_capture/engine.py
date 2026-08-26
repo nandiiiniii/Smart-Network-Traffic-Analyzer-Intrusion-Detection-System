@@ -65,7 +65,11 @@ class PacketCaptureEngine:
         for index in range(limit):
             protocol = random.choice(protocols)
             destination_port = random.choice([22, 53, 80, 443, 3389, 8080])
-            flags = "S" if protocol == "TCP" and index % 7 == 0 else "PA" if protocol == "TCP" else None
+            flags = (
+                "S"
+                if protocol == "TCP" and index % 7 == 0
+                else "PA" if protocol == "TCP" else None
+            )
             packets.append(
                 PacketCreate(
                     timestamp=datetime.utcnow(),
