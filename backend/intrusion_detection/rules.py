@@ -86,8 +86,9 @@ class RuleBasedIDS:
             if packet.packet_length > 9000
         ]
 
-    def _detect_blacklist(self, packets: list[PacketRead], blacklist: set[str]) -> list[AlertCreate]:
-        seen = {p.source_ip for p in packets if p.source_ip in blacklist}
+def _detect_blacklist(
+        self, packets: list[PacketRead], blacklist: set[str]
+    ) -> list[AlertCreate]:        seen = {p.source_ip for p in packets if p.source_ip in blacklist}
         return [
             AlertCreate(
                 title="Blacklisted IP observed",
