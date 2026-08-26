@@ -99,8 +99,9 @@ x_train, x_test, y_train, y_test = train_test_split(
         predictions = model.predict(x_test)
         metrics: dict[str, float | list] = {
             "accuracy": float(accuracy_score(y_test, predictions)),
-            "precision": float(precision_score(y_test, predictions, average="weighted", zero_division=0)),
-            "recall": float(recall_score(y_test, predictions, average="weighted", zero_division=0)),
+ "precision": float(
+                precision_score(y_test, predictions, average="weighted", zero_division=0)
+            ),            "recall": float(recall_score(y_test, predictions, average="weighted", zero_division=0)),
             "f1": float(f1_score(y_test, predictions, average="weighted", zero_division=0)),
             "confusion_matrix": confusion_matrix(y_test, predictions).tolist(),
         }
