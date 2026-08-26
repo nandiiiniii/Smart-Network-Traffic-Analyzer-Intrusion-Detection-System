@@ -28,8 +28,11 @@ class RuleBasedIDS:
                     AlertCreate(
                         title=f"{rule} detected",
                         description=f"{count} {protocol} packets observed from {source_ip}.",
-                        severity=AlertSeverity.critical if count > threshold * 2 else AlertSeverity.high,
-                        rule_name=rule,
+ severity=(
+                            AlertSeverity.critical
+                            if count > threshold * 2
+                            else AlertSeverity.high
+                        ),                        rule_name=rule,
                         source_ip=source_ip,
                     )
                 )
